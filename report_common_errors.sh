@@ -36,7 +36,7 @@ clear
 # --color='auto'  = hightlight the match
 
 img_name=latex_debian_busterslim
-path_to_PDF=/bin/filename.pdf
+path_to_PDF=main.pdf
 
 echo "there should be no ' .' in the PDF"
 read -p "Press ENTER key to resume ..."
@@ -101,6 +101,7 @@ if [[ $? -eq 0 ]]; then
 fi
 clear
 
+# \%23
 echo "are all uses of anchor links consistent?"
 grep -R -i -n --color='auto' href latex/*.tex | grep -n --color "%23"
 grep -R -i -n --color='auto' href latex/*.tex | grep -n --color "#"
@@ -283,6 +284,37 @@ if [[ $? -eq 0 ]]; then
     read -p "Press ENTER key to resume ..."
 fi
 clear
+
+echo "********** Eliminate Idioms *********************"
+
+As you are aware
+Everyone knows
+I'm sure you remember
+You know what I mean when I say
+I'm sure you've heard about
+It goes without saying that 
+
+# Phrases that Assume Agreement or Knowledge
+Needless to say
+Of course
+As we all know
+Obviously
+Clearly
+I'm sure you'll agree that
+The fact of the matter is
+
+# Phrases that Weaken the Author's Argument
+I think that
+I believe that
+It is interesting to note that
+In my opinion
+For all intents and purposes
+At the end of the day
+The bottom line is
+It would seem that
+
+
+
 
 echo "********** Simplify: Replace X with Y ***********"
 
